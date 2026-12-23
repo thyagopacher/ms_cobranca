@@ -32,10 +32,10 @@ class EmailService implements CadastroContract{
         if(!empty($listEmail)){
             foreach ($listEmail as $key => $email) {
 
-                $vencimentoTitulo = date("d/m/Y", strtotime($email['debtDueDate']));
-                $to = $email['email'];
-                $subject = 'Cobrança vencendo em alguns dias';
-                $message = "Olá {$email['name']} seu titulo esta vencido desde o dia {$vencimentoTitulo} no valor de R$ ".$email['debtAmount'];
+                $mensagem = CobrancaEmailMessage::build($email);
+                $to = $mensagem['to'];
+                $subject = $mensagem['subject'];
+                $message = $mensagem['message'];
 
                 $this->sendEmail($to, $subject, $message);
 

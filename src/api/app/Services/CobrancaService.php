@@ -45,29 +45,20 @@ class CobrancaService implements CadastroContract{
                 
                 $local = $importacaoPlanilha['arquivo'];
                 $contents = Storage::disk('local')->get($local);
-                $lines = explode("\n", $contents);
+                $lines = CobrancaCsvParser::lines($contents);
                 $indiceLinhas = 0;
-                
-                LOG::info(" == Total linhas do arquivo: ". count($lines));
 
-                unset($lines[0]);//retirando linha de cabeçalho não é necessário processar isso.
+                //+1 porque o parser já descartou a linha de cabeçalho
+                LOG::info(" == Total linhas do arquivo: ". (count($lines) + 1));
 
                 foreach(array_chunk($lines, $chunk) as $linesPartial){
 
                     $cobrancas = [];
 
                     foreach ($linesPartial as $key => $line) {
-                        $separaLine = explode(",", $line);
-                        if(!empty($separaLine[0])){
-                            //name,governmentId,email,debtAmount,debtDueDate,debtId
-                            $cobrancas[] = [
-                                'name' => $separaLine[0],
-                                'governmentId' => $separaLine[1],
-                                'email' => $separaLine[2],
-                                'debtAmount' => (float) $separaLine[3],
-                                'debtDueDate' => $separaLine[4],
-                                'debtId' => $separaLine[5],
-                            ];
+                        $cobranca = CobrancaCsvParser::parseLine($line);
+                        if($cobranca !== null){
+                            $cobrancas[] = $cobranca;
                         }
                     }
 
