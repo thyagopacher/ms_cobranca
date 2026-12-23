@@ -1,7 +1,23 @@
 {
-    "name": "laravel/lumen",
-    "description": "The Laravel Lumen Framework.",
-    "keywords": ["framework", "laravel", "lumen"],
+    "name": "thyagopacher/ms-cobranca",
+    "description": "Microsserviço de cobrança em PHP/Laravel Lumen: upload e processamento de CSV em fila (Redis/Supervisor), persistência em MySQL e envio de e-mails de cobrança vencida.",
+    "keywords": [
+        "php",
+        "laravel",
+        "lumen",
+        "cobranca",
+        "billing",
+        "csv",
+        "upload",
+        "queue",
+        "redis",
+        "mysql",
+        "supervisor",
+        "mailhog",
+        "docker",
+        "microservice",
+        "api"
+    ],
     "license": "MIT",
     "type": "project",
     "require": {
